@@ -510,6 +510,9 @@ Auditoría en `docs/analisis/legibilidad-crono-y-textos.md`. Decisiones de Joan 
   historial y `Seeder` ya no siembra historial ni preferencias (solo recetas y técnicas); `SeederTest` y la documentación
   (`README.md`, `docs/arquitectura.md`) se actualizan. Los archivos siguen en el historial de git. El historial real vive
   en el móvil de Joan y se protege con la copia (manual o automática, ADR-0015).
+- **`block-secret-commands.sh` sin forks:** el hook hacía ~35 `grep`/`sed` por comando y en Windows cada proceso cuesta
+  0,2-0,3 s (antivirus), así que `scripts/test-hooks.sh` superaba su límite de 5 s por caso. Ahora usa `[[ =~ ]]` con
+  `nocasematch` línea a línea (misma semántica que `grep -iE`; 87 casos idénticos al hook anterior). Límite de 5 s intacto.
 - **`katsu-curry-pollo` con `tags.base` «fritura»** (decisión de Joan): sale en la familia Carnes de la lista, no en
   «Otras». Es un cambio de etiqueta; no toca tiempos, carriles ni pasos.
 - **Archivo de guiones de revisión:** `docs/revision-v1.6.md` y `docs/revision-v1.7.md` pasan a `docs/archivo/`; lo

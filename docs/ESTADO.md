@@ -130,8 +130,8 @@
 - 2026-10-20 · Ronda 13 · vídeo promocional:
   - Vídeo horizontal (1920×1080, unos 31 s, con música CC0) hecho con Remotion en `video/` (ADR-0012).
   - Se genera con `node scripts/video/promo.mjs [--grabar] [--control]`; skill `video-promo`.
-  - La ficha de Play está en `distribution/listing/`. El vídeo vertical anterior está en YouTube
-    (`ZcVUNMAC-Uc`) y hay que sustituirlo.
+  - La ficha de Play está en `distribution/listing/`. El tráiler ya existe y está aprobado
+    (Joan, 2026-12-18).
 
 ## Ronda 14 · v1.4.0 (publicada el 2026-10-21)
 Plan: `~/.claude/plans/pasted-content-id-acab-vamos-a-nifty-nygaard.md`. Decisiones: `docs/decisiones.md` § Ronda 14,
@@ -175,17 +175,8 @@ Plan: `~/.claude/plans/buenos-d-as-vamos-a-modular-quasar.md`. Último commit: `
 | Keystore release | `~/.souschef/` (`node scripts/android-release.mjs`) |
 
 ## Pendiente del usuario
-- **Vídeo:** subir `build/promo/sous-chef-promo-1920x1080.mp4` a YouTube como oculto y poner su URL en Play Console
-  (`https://www.youtube.com/watch?v=<id>`).
-- **Recetas:** revisar `pollo-almendras` antes de cocinarla (cantidades de la salsa y tostado de las almendras al 5) y
-  cocinar el `katsu-curry-pollo` (napado de la salsa y fritura de 3:30 por cara).
-- **Probar en el móvil** lo listado en «Sin probar en el móvil» (Problemas conocidos).
-- Guardar una copia del historial de vez en cuando (Ajustes → Historial → «Guardar copia»).
-- Spike de voz (ADR-0008, `VERIFICAR`):
-  - reconocimiento en español sin red;
-  - latencia;
-  - si el bucle de escucha pita;
-  - convivencia con el TTS.
+Nada. Joan confirmó el 2026-12-18 que todo está probado y al día (lo que figuraba como «Sin probar en el móvil»,
+`pollo-almendras` y `katsu-curry-pollo`); el tráiler ya existe y está aprobado.
 
 ## Problemas conocidos / TODO
 - Para la 1.9 (auditoría final, `docs/analisis/auditoria-final-ronda19.md` §6): el carril que te necesita no crece
@@ -194,19 +185,9 @@ Plan: `~/.claude/plans/buenos-d-as-vamos-a-modular-quasar.md`. Último commit: `
   desfasado (L8); retirar CLÁSICA; la «i» de la tarjeta compacta mide 48×28 dp.
 - Recetas, sin aplicar por tocar tiempos o enlaces: `pollo-almendras:agua` (dep con 7 min de hueco),
   `quesadillas-pollo-pimiento:calentar-aceite`, `tacos-de-fiesta:carne-2` y la cebollita de la ensalada de ñoquis.
-- Sin probar en el móvil (ronda 19): voz («Chef, info»), avisos con la pantalla apagada, Doze, muerte del proceso y
-  una cocinada real de huevos rotos (seguimiento de ADR-0018).
-- Sin probar en el móvil (pasado de `docs/archivo/revision-v1.6.md` y `revision-v1.7.md`, archivadas): «Avísame a las
-  HH:mm» con la pantalla apagada y el temporizador libre con la pantalla bloqueada; copia automática en carpeta
-  (ADR-0015: se crea el archivo tras cerrar o anotar una cocinada y quedan 5); valoración de Play (solo en la versión de
-  Play, tras la 3.ª cocinada); TalkBack (carril y paso en «Hecho», «Vencido») y «Quitar animaciones» (confeti quieto,
-  tarjeta compacta sin movimiento); Cargar copia sin duplicar (y error con un archivo cualquiera).
 - La ficha calcula «cocinando» al abrirse y cuando cambia el estado guardado: si la cocinada caduca con la ficha
   abierta horas sin tocar nada, la banda sigue hasta salir y volver (riesgo bajo, revisión de la ronda 9).
-- Sin probar en el móvil: el chip de Live Update de la fija y la pantalla completa de la alarma agrupada.
 - La alarma agrupada no se reconstruye tras la muerte del proceso (aceptado, ver decisiones.md).
-- Sin probar en el móvil: el diálogo al salir (ronda 7), la tarjeta compacta (ronda 8, solo emulador) y los
-  cuadraditos y las listas de la v1.3 (solo emulador).
 - Worktrees en Windows: si `git worktree remove` falla con «Filename too long», se borra con
   `cmd //c rmdir /s /q "\\?\<ruta>"` y después `git worktree prune`.
 
@@ -214,16 +195,19 @@ Plan: `~/.claude/plans/buenos-d-as-vamos-a-modular-quasar.md`. Último commit: `
 2026-12-18 · **Última release publicada: v1.8.3** (2026-11-23, tags v1.8.0 → v1.8.3; no hay tags v1.8.1 ni v1.8.2). Desde la
 v1.8.0 (2026-11-15) lo único nuevo es la receta 34 `katsu-curry-pollo` (pechuga en panko, curry japonés casero liso y
 suave, arroz redondo y encurtido rápido; revisada por `chef-reviewer`, panko añadido a la despensa) y su nota en este
-archivo; salió como parche por el workflow. Pendiente: que Joan cocine el katsu curry y diga qué ajustar (sobre todo el
-napado de la salsa y la fritura de 3:30 por cara).
+archivo; salió como parche por el workflow. Joan ya lo ha cocinado y da la receta por buena (2026-12-18).
 
 **Novedades del parche 1.8.4** (hechas en el árbol, sin publicar; sale con el siguiente parche por el workflow):
 - `katsu-curry-pollo` pasa a `tags.base` «fritura», es decir, a la familia Carnes de la lista (decisión de Joan).
 - El historial legado se elimina del repo (`data/legado/`) y del APK: la app arranca sin historial y `Seeder` ya no
   siembra historial ni preferencias (`SeederTest` actualizado). Sigue en el historial de git (decisiones.md § Parche 1.8.4).
+- `block-secret-commands.sh` sin procesos externos (antes ~35 `grep`/`sed`: 9 s por comando en este Windows; ahora ~0,5 s);
+  `scripts/test-hooks.sh` en verde (100 casos).
+- Preflight (2026-12-18, antes de commitear): gate + `:receta:test` + `:app:minifyReleaseWithR8` + 4 scripts en verde; APK
+  de release sin assets de historial ni preferencias (34 recetas, 25 técnicas); emulador con instalación limpia: historial
+  vacío y katsu en Carnes. El nombre de versión sale de git: es `1.8.<commits desde version.properties>`, no `1.8.4`.
 
-Siguiente trabajo: por decidir con Joan. Candidatos ya apuntados: lo de «Para la 1.9» en Problemas conocidos y probar
-en el móvil lo listado como «Sin probar».
+Siguiente trabajo: por decidir con Joan. Candidato ya apuntado: lo de «Para la 1.9» en Problemas conocidos.
 
 Ronda 19 completada: los 9 lotes (`docs/analisis/legibilidad-crono-y-textos.md` §8), ADR-0017 y ADR-0018, las 33
 recetas con los dos textos y la auditoría final con Fable (`docs/analisis/auditoria-final-ronda19.md`, capturas
