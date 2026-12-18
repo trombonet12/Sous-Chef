@@ -3,8 +3,9 @@ package app.trombito.souschef.data.seed
 import android.content.Context
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
+import app.trombito.souschef.data.db.HistorialEntity
+import app.trombito.souschef.data.db.PreferenciaEntity
 import app.trombito.souschef.data.db.SousChefDatabase
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -29,28 +30,14 @@ class SeederTest {
     fun cerrar() = db.close()
 
     @Test
-    fun siembraLosDatosDelRepo() =
+    fun siembraRecetasYTecnicasPeroDejaVaciosHistorialYPreferencias() =
         runBlocking {
             Seeder(db, FuenteAssets(context)).sembrar()
 
             assertEquals(34, db.recetaDao().contar())
             assertEquals(25, db.tecnicaDao().contar())
-            assertEquals(
-                11,
-                db
-                    .historialDao()
-                    .observarTodo()
-                    .first()
-                    .size,
-            )
-            assertEquals(
-                2,
-                db
-                    .preferenciaDao()
-                    .observarTodas()
-                    .first()
-                    .size,
-            )
+            assertEquals(0, db.historialDao().contar())
+            assertTrue(db.preferenciaDao().todas().isEmpty())
         }
 
     @Test
@@ -58,26 +45,27 @@ class SeederTest {
         runBlocking {
             val seeder = Seeder(db, FuenteAssets(context))
             seeder.sembrar()
-            db.historialDao().borrar(
-                db
-                    .historialDao()
-                    .observarTodo()
-                    .first()
-                    .first()
-                    .id,
+            db.historialDao().insertar(
+                HistorialEntity(
+                    id = "huevos-rotos-2026-01-01",
+                    slug = "huevos-rotos",
+                    titulo = "Huevos rotos",
+                    fecha = "2026-01-01",
+                    base = null,
+                    tecnicaJson = "[]",
+                    raciones = null,
+                    minutosReales = null,
+                    nota = null,
+                    pasosRealesJson = null,
+                ),
             )
+            db.preferenciaDao().insertar(PreferenciaEntity("huevos-rotos", favorito = true, raciones = 4))
 
             seeder.sembrar()
 
             assertEquals(34, db.recetaDao().contar())
-            assertEquals(
-                10,
-                db
-                    .historialDao()
-                    .observarTodo()
-                    .first()
-                    .size,
-            )
+            assertEquals(1, db.historialDao().contar())
+            assertEquals(1, db.preferenciaDao().todas().size)
         }
 
     @Test

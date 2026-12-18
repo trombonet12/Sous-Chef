@@ -133,7 +133,7 @@ flowchart LR
 ## Estructura del repo
 ```
 app/  receta/  tools/  gradle/  settings.gradle.kts  build.gradle.kts
-data/recetas/*.json  data/tecnicas/*.json  data/legado/{historial,preferencias}.json
+data/recetas/*.json  data/tecnicas/*.json  data/despensa-semilla.md
 docs/ ESTADO.md decisiones.md arquitectura.md pasos-manuales.md testing.md ci-cd.md
       adr/ fases/ _templates/ cocina/{reglas.md,perfil.md,esquema-receta.md,entregables.md,sugerencias-compra.md}
       spec/app-legado.md (inventario funcional completo de la app vieja)  legado/sous-chef-publicada.html

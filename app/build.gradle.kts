@@ -143,7 +143,7 @@ android {
     }
 }
 
-// Datos del repo (recetas, técnicas, legado) y novedades por versión empaquetados como assets.
+// Datos del repo (recetas, técnicas) y novedades por versión empaquetados como assets.
 abstract class CopiarDatos : DefaultTask() {
     @get:InputDirectory
     @get:PathSensitive(PathSensitivity.RELATIVE)
@@ -163,7 +163,7 @@ abstract class CopiarDatos : DefaultTask() {
     fun copiar() {
         fs.sync {
             from(origen) {
-                include("recetas/**", "tecnicas/**", "legado/**")
+                include("recetas/**", "tecnicas/**")
             }
             from(novedades) {
                 include("*.json")
