@@ -1,5 +1,7 @@
 # Estado
 
+> Actualizado: 2026-12-18 · Desarrollo en **Orca IDE** (orca.dev, que ejecuta Claude Code por debajo); las reglas comunes de las tres apps (Trombito, Sous Chef, Rally Copilot) viven en `~/.claude/CLAUDE.md`.
+
 | Fase | Estado |
 |---|---|
 | F0 Repo y gobierno | completada |
@@ -17,7 +19,7 @@
 | Ronda 16 · v1.6 novedades con confeti, a11y, limpieza, informe, «Tu ritmo», «Nueva» y 6 recetas | **completada**: v1.6.4 (GitHub y pista interna; OK de Joan en el móvil) |
 | Ronda 17 · cabos sueltos, Play interna + prueba cerrada y análisis v1.7 | **completada** (commits locales, sin push) |
 | Ronda 18 · v1.7 todo el backlog (F1-F18, U1-U8, A1-A11, S6, S7) y 9 recetas | **completada**: v1.7.18 (GitHub, pista interna y prueba cerrada Alpha) |
-| Ronda 19 · legibilidad del cronómetro y de los textos | **completada**: lotes 1-9, auditoría final con Fable y arreglos; v1.8 (ver Próxima acción) |
+| Ronda 19 · legibilidad del cronómetro y de los textos | **completada**: lotes 1-9, auditoría final con Fable y arreglos; **v1.8.3** publicada (ver Próxima acción) |
 
 ## Completado
 - 2026-10-13 · F0 y F1 (gobierno, `.claude/`, docs, datos legados, esqueleto, tema, icono, CI, keystore, spike de alarmas).
@@ -211,17 +213,21 @@ Joan lo diga**. Último commit: `278cb49 feat(crono): «La última vez» en la p
   `cmd //c rmdir /s /q "\\?\<ruta>"` y después `git worktree prune`.
 
 ## Próxima acción exacta
-2026-11-23 · Receta 34 `katsu-curry-pollo` (pechuga en panko, curry japonés casero liso y suave, arroz redondo y
-encurtido rápido), definida con Joan y revisada por `chef-reviewer`; panko añadido a la despensa. Publicada como
-parche 1.8 por el workflow. Pendiente: que Joan la cocine y diga qué ajustar (sobre todo el napado de la salsa y la
-fritura de 3:30 por cara).
+2026-12-18 · **Última release publicada: v1.8.3** (2026-11-23, tags v1.8.0 → v1.8.3; no hay tags v1.8.1 ni v1.8.2). Desde la
+v1.8.0 (2026-11-15) lo único nuevo es la receta 34 `katsu-curry-pollo` (pechuga en panko, curry japonés casero liso y
+suave, arroz redondo y encurtido rápido; revisada por `chef-reviewer`, panko añadido a la despensa) y su nota en este
+archivo; salió como parche por el workflow. Árbol limpio salvo `docs/prompts/` sin rastrear. Pendiente: que Joan cocine
+el katsu curry y diga qué ajustar (sobre todo el napado de la salsa y la fritura de 3:30 por cara).
+
+Siguiente trabajo: por decidir con Joan. Candidatos ya apuntados: lo de «Para la 1.9» en Problemas conocidos y probar
+en el móvil lo listado como «Sin probar».
 
 Ronda 19 completada: los 9 lotes (`docs/analisis/legibilidad-crono-y-textos.md` §8), ADR-0017 y ADR-0018, las 33
 recetas con los dos textos y la auditoría final con Fable (`docs/analisis/auditoria-final-ronda19.md`, capturas
 `docs/capturas/auditoria-final-*.png`). Arreglados antes de publicar: B1 (voz con SEÑAL vacía), B2, H1 (el plan se
 adelanta aunque el carril tuviera hueco, anexo de ADR-0018), H2, R-H1 a R-H10 (emperador a 60 °C en el centro),
-M1-M4, M6-M10, M12-M14 y L4. **v1.8.0 publicada** el 2026-11-15 por el workflow (GitHub con APK, AAB y checksums; pista
-interna y prueba cerrada de Play). Siguiente: lo de «Para la 1.9» en Problemas conocidos y probar en el móvil.
+M1-M4, M6-M10, M12-M14 y L4. v1.8.0 publicada el 2026-11-15 por el workflow (GitHub con APK, AAB y checksums; pista
+interna y prueba cerrada de Play).
 
 v1.7.18 publicada: GitHub, pista interna y promoción automática a la prueba cerrada (Alpha, versionCode 282). El
 primer intento (v1.7.17) falló en R8 por `review-ktx` (`-dontwarn` de `NoNullnessRewrite` en `proguard-rules.pro`);

@@ -46,3 +46,6 @@ JDK 21 vía `~/.gradle/gradle.properties` (`org.gradle.java.installations.paths`
   docs/decisiones.md, gradle/libs.versions.toml, settings.gradle.kts.
 - Procedimientos en `.claude/skills/` (índice `docs/skills.md`); especialistas en `.claude/agents/` (índice `docs/agentes.md`).
 - Si un agente no está cargado: `general-purpose` + "Actúa según .claude/agents/<nombre>.md" con el modelo de su frontmatter.
+
+## Memoria del proyecto
+@docs/MEMORIA.md
