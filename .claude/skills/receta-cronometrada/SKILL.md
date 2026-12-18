@@ -22,7 +22,7 @@ Una receta normal dice qué lleva. Esto dice **qué haces, cuándo, en qué reci
 ## Pasos
 1. **Pregunta lo que cambia el plan**, con opciones, máx. tres preguntas y ninguna ya respondida: raciones (si no lo dice, 2 y avísalo), hora de servir solo si cambia el plato (defecto 15:30), equipo solo si el plan depende de él, restricciones. Nunca preguntes qué ingredientes hay ni preferencias que puedas decidir y justificar.
 2. **Despensa:** `data/despensa-semilla.md` (interna; la app ya no la muestra) más lo que Joan diga. Si dice algo distinto, ofrece actualizar la semilla para que el validador coincida (skill `despensa`). Diseña solo con eso; lo que mencione Joan cuenta como disponible.
-3. **Repeticiones:** mira `data/recetas/` (si el plato existe, corrige en vez de duplicar) y el historial en `data/legado/historial.json` o pregúntaselo a Joan: no repitas base ni técnica dos platos seguidos.
+3. **Repeticiones:** mira `data/recetas/` (si el plato existe, corrige en vez de duplicar) y pregúntale a Joan qué ha cocinado últimamente (el historial vive solo en su móvil, no hay historial en el repo): no repitas base ni técnica dos platos seguidos.
 4. **Diseña** (ver abajo y `references/`) con los campos que mueven el cronómetro: `carril`, `s`, `off`, `f`, `tapa`, `dep`, `junto`, `meto`/`saco`, `nota`, `hitos`/`sinHitos` y `mep`. No hay `compra` por receta: lo que falte se añade antes a la semilla; si un plato saldría claramente mejor con algo que no hay, dilo al final bajo **Para la próxima compra** (`docs/cocina/sugerencias-compra.md`).
 5. Escribe `data/recetas/<slug>.json` y ejecuta `scripts/sc formatear <slug>`.
 6. `scripts/sc potencias <slug>` debe dar **0 candidatos**: toda potencia del texto va como `{N}`. Los dudosos se revisan a mano (ADR-0014).
