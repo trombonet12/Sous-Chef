@@ -86,7 +86,12 @@ tasks.register("imprimirVersion") {
 
 android {
     namespace = "app.trombito.souschef"
-    compileSdk = 37
+    compileSdk {
+        version =
+            release(37) {
+                minorApiLevel = 1
+            }
+    }
 
     defaultConfig {
         applicationId = "app.trombito.souschef"
@@ -143,7 +148,7 @@ android {
     }
 }
 
-// Datos del repo (recetas, técnicas, legado) y novedades por versión empaquetados como assets.
+// Datos del repo (recetas, técnicas) y novedades por versión empaquetados como assets.
 abstract class CopiarDatos : DefaultTask() {
     @get:InputDirectory
     @get:PathSensitive(PathSensitivity.RELATIVE)
@@ -163,7 +168,7 @@ abstract class CopiarDatos : DefaultTask() {
     fun copiar() {
         fs.sync {
             from(origen) {
-                include("recetas/**", "tecnicas/**", "legado/**")
+                include("recetas/**", "tecnicas/**")
             }
             from(novedades) {
                 include("*.json")
@@ -266,7 +271,7 @@ val comprobarNovedades =
 
 tasks.named("preBuild") { dependsOn(comprobarNovedades) }
 
-// Robolectric (corre con el targetSdk 36; se compila contra 37) necesita abrir internals del JDK 21.
+// Robolectric (corre con el targetSdk 36; se compila contra 37.1) necesita abrir internals del JDK 21.
 tasks.withType<Test>().configureEach {
     jvmArgs("--add-exports=java.base/jdk.internal.access=ALL-UNNAMED", "--add-opens=java.base/java.lang=ALL-UNNAMED")
 }
@@ -337,3 +342,14 @@ tasks.matching { it.name == "assembleRelease" || it.name == "bundleRelease" }.co
 // La caché de build restauraba un componente Hilt viejo tras cambiar el constructor de un ViewModel (NoSuchMethodError
 // en ejecución, ronda 14). El componente se regenera siempre.
 tasks.matching { it.name.startsWith("hiltJavaCompile") }.configureEach { outputs.cacheIf { false } }
+
+// Hilt/Dagger 2.61 trae kotlin-metadata-jvm 2.3.x y no lee los metadatos de Kotlin 2.5 (hiltJavaCompile falla con
+// «Provided Metadata instance has version 2.5.0»). Se alinea con la versión de Kotlin hasta que salga un Hilt nuevo.
+configurations.configureEach {
+    resolutionStrategy.eachDependency {
+        if (requested.group == "org.jetbrains.kotlin" && requested.name == "kotlin-metadata-jvm") {
+            useVersion(libs.versions.kotlin.get())
+            because("Dagger/Hilt 2.61 necesita leer metadatos de Kotlin ${libs.versions.kotlin.get()}")
+        }
+    }
+}

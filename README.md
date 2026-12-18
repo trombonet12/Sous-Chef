@@ -50,7 +50,7 @@ Módulos: `app/` (Android), `receta/` (dominio compartido: validador y motor del
 app/        App Android (domain · data · ui)
 receta/     Kotlin puro: modelos, escalado, gantt, validador, motor del cronómetro
 tools/      CLI sc: validar, formatear
-data/       Recetas y técnicas (fuente de verdad), despensa interna, datos legados
+data/       Recetas y técnicas (fuente de verdad), despensa interna
 distribution/  Notas de Play y ficha de la tienda (textos, icono, capturas)
 video/      Vídeo promocional con Remotion (proyecto Node, solo en local)
 scripts/    Comprobaciones, release local, utilidades de Play y vídeo

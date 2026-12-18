@@ -12,9 +12,17 @@ block() {
   echo "BLOQUEADO: el comando podría exponer secretos o tocar el remoto de forma peligrosa ($1). Consulta nombres, nunca valores; usa un script que no imprima." >&2
   exit 2
 }
-has() { printf '%s' "$C" | grep -qiE -- "$1"; }
+# Sin procesos externos: en Windows cada fork cuesta 0,2-0,3 s (antivirus) y con ~35 grep el hook tardaba 9 s por
+# comando. Misma semántica que `grep -iE` línea a línea, con [[ =~ ]] (ERE) y nocasematch.
+shopt -s nocasematch
+has() {
+  local l
+  for l in "${LINES[@]}"; do [[ $l =~ $1 ]] && return 0; done
+  return 1
+}
 # .env.example es público: se elimina antes de comprobar lecturas de .env
-C="$(printf '%s' "$CMD" | sed -E 's/\.env\.example//g')"
+C="${CMD//.env.example/}"
+mapfile -t LINES <<<"$C"
 READERS='(cat|less|more|head|tail|type|bat|nl|strings|xxd|od|sed|awk|grep|rg|cut|base64|get-content|gc|select-string|sls)'
 SENSITIVE='(\.env([^[:alnum:]]|$)|local\.properties|[/\\~]\.souschef|[/\\~]\.trombito|supabase\.env|supabase[/\\]\.temp|\.p12|\.pfx|\.jks|\.keystore|\.pem|id_rsa|id_ed25519|\.ssh[/\\])'
 B='(^|[^[:alnum:]_-])'

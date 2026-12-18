@@ -154,7 +154,8 @@
   - la nota del paso (una línea cada uno).
 - Repo de GitHub hecho público, por decisión de Joan, para que la app pueda consultar las releases sin token.
   - Antes se revisó el historial entero: sin secretos.
-  - Quedan visibles el Gmail de los commits y `data/legado/`; Joan lo aceptó.
+  - Queda visible el Gmail de los commits; `data/legado/` se eliminó del árbol en el parche tras la v1.8.3 (sigue en el
+    historial git); Joan lo aceptó.
 
 ## 2026-10-17 · Aviso de versión nueva (v0.8.0, ADR-0009)
 - La app consulta `releases/latest` de la API pública de GitHub, sin token ni datos del usuario:
@@ -405,7 +406,9 @@
   la de por defecto) con `scripts/play-promocionar.mjs` (Node sin dependencias, API de edits): el mismo AAB no se
   puede subir dos veces. El script viaja en el artifact para que el job `play` siga sin checkout ni permisos.
   `PLAY_PISTA_CERRADA=ninguna` lo desactiva.
-- **compileSdk 37, targetSdk 36**: lo exigen Compose 1.12 y lifecycle 2.11 (PR de Dependabot); el comportamiento en
+- **compileSdk 37.1, targetSdk 36**: lo exigen Compose 1.13 y lifecycle 2.11 (PR de Dependabot; sintaxis AGP 9.5
+  `release(37) { minorApiLevel = 1 }`). Con Hilt 2.61 y Kotlin 2.5 se fuerza `kotlin-metadata-jvm` a la versión de Kotlin;
+  el comportamiento en
   ejecución no cambia. Subir el targetSdk es una decisión aparte (cambios de comportamiento de Android 17).
 - **La leche de casa es desnatada**: despensa al día; las recetas con leche se revisan con `receta-revisar`.
 - **zod en /video** forzado a 4.6.6 con `overrides` (alerta alta; Remotion 4.0.538 aún fija 4.5.4). El vídeo es solo
@@ -503,3 +506,16 @@ Auditoría en `docs/analisis/legibilidad-crono-y-textos.md`. Decisiones de Joan 
 - **Emperador al punto (R-H8, decidido sin Joan, ejecución desatendida):** el centro va a 60 °C en vez de 55 °C. Por
   debajo de 60 °C no se garantiza inactivar el anisakis, y la despensa no exige pescado congelado. Se puede revertir
   si Joan lo compra ya congelado.
+
+## Parche 1.8.4 · historial legado y katsu curry (2026-12-18)
+- **Historial legado fuera del repo y del APK** (`data/legado/{estado,historial,preferencias}.json`): la app arranca sin
+  historial y `Seeder` ya no siembra historial ni preferencias (solo recetas y técnicas); `SeederTest` y la documentación
+  (`README.md`, `docs/arquitectura.md`) se actualizan. Los archivos siguen en el historial de git. El historial real vive
+  en el móvil de Joan y se protege con la copia (manual o automática, ADR-0015).
+- **`block-secret-commands.sh` sin forks:** el hook hacía ~35 `grep`/`sed` por comando y en Windows cada proceso cuesta
+  0,2-0,3 s (antivirus), así que `scripts/test-hooks.sh` superaba su límite de 5 s por caso. Ahora usa `[[ =~ ]]` con
+  `nocasematch` línea a línea (misma semántica que `grep -iE`; 87 casos idénticos al hook anterior). Límite de 5 s intacto.
+- **`katsu-curry-pollo` con `tags.base` «fritura»** (decisión de Joan): sale en la familia Carnes de la lista, no en
+  «Otras». Es un cambio de etiqueta; no toca tiempos, carriles ni pasos.
+- **Archivo de guiones de revisión:** `docs/revision-v1.6.md` y `docs/revision-v1.7.md` pasan a `docs/archivo/`; lo
+  que sigue sin probar en el móvil queda en `docs/ESTADO.md § Problemas conocidos / TODO`.

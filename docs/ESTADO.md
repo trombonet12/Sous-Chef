@@ -1,5 +1,7 @@
 # Estado
 
+> Actualizado: 2026-12-18 · Desarrollo en **Orca IDE** (orca.dev, que ejecuta Claude Code por debajo); las reglas comunes de las tres apps (Trombito, Sous Chef, Rally Copilot) viven en `~/.claude/CLAUDE.md`.
+
 | Fase | Estado |
 |---|---|
 | F0 Repo y gobierno | completada |
@@ -15,9 +17,9 @@
 | Ronda 14 · v1.4.0 cocina configurable, intro, ficha y checklist | **completada**: v1.4.0 (GitHub y pista interna de Play) |
 | Ronda 15 · v1.5.0 costillar, notas de la última vez, compartir ingredientes | **completada**: publicada dentro de la v1.6 |
 | Ronda 16 · v1.6 novedades con confeti, a11y, limpieza, informe, «Tu ritmo», «Nueva» y 6 recetas | **completada**: v1.6.4 (GitHub y pista interna; OK de Joan en el móvil) |
-| Ronda 17 · cabos sueltos, Play interna + prueba cerrada y análisis v1.7 | **completada** (commits locales, sin push) |
+| Ronda 17 · cabos sueltos, Play interna + prueba cerrada y análisis v1.7 | **completada** |
 | Ronda 18 · v1.7 todo el backlog (F1-F18, U1-U8, A1-A11, S6, S7) y 9 recetas | **completada**: v1.7.18 (GitHub, pista interna y prueba cerrada Alpha) |
-| Ronda 19 · legibilidad del cronómetro y de los textos | **completada**: lotes 1-9, auditoría final con Fable y arreglos; v1.8 (ver Próxima acción) |
+| Ronda 19 · legibilidad del cronómetro y de los textos | **completada**: lotes 1-9, auditoría final con Fable y arreglos; **v1.8.3** publicada (ver Próxima acción) |
 
 ## Completado
 - 2026-10-13 · F0 y F1 (gobierno, `.claude/`, docs, datos legados, esqueleto, tema, icono, CI, keystore, spike de alarmas).
@@ -26,7 +28,8 @@
     motor puro del cronómetro (`crono/`).
   - `sc validar [--estricto]` / `sc formatear [--comprobar]`: 13 recetas y 17 técnicas sin errores ni avisos.
   - App: recetas/técnicas empaquetadas en el APK desde `data/`; Room local (historial, preferencias, despensa,
-    compra, estado del crono) sembrado desde `data/legado/` y `data/despensa-semilla.md` (vetos como `VETADO`).
+    compra, estado del crono). Desde el parche 1.8.4 no se siembra nada: la despensa es interna
+    (`data/despensa-semilla.md`) y el historial legado (`data/legado/`) se eliminó (ver «Próxima acción»).
   - Pantallas: lista de recetas, ficha, técnicas, historial, despensa + compra, cronómetro con cadena de
     `setAlarmClock`, notificaciones y deep link `souschef://crono/{slug}`.
   - APK release firmado instalado en el emulador; capturas `docs/capturas/mvp-*.png`.
@@ -45,7 +48,7 @@
   "En marcha" (el chip lo lleva el carril más próximo); Trombito chef con consejos en el cronómetro; etiqueta pescado;
   skills sin comandos sc inexistentes; F9b lote 1 (arroz cubana, curry, emperador, ensalada de ñoquis, huevos rotos).
 - 2026-10-17 · Ronda 6 (v0.6.0):
-  - Backlog cerrado. Supabase descartado (ADR-0007); legado y roadmap viejo, históricos.
+  - Backlog cerrado. Supabase descartado (ADR-0007); `docs/legado/` y el roadmap viejo, históricos.
   - Release automática al cambiar `version.properties` y hacer push a main.
   - Despensa sin `compra`: todo ingrediente está en la semilla (R12); la ficha dice «Te falta».
   - Regla R25 «baja/sube al N».
@@ -127,12 +130,12 @@
 - 2026-10-20 · Ronda 13 · vídeo promocional:
   - Vídeo horizontal (1920×1080, unos 31 s, con música CC0) hecho con Remotion en `video/` (ADR-0012).
   - Se genera con `node scripts/video/promo.mjs [--grabar] [--control]`; skill `video-promo`.
-  - La ficha de Play está en `distribution/listing/`. El vídeo vertical anterior está en YouTube
-    (`ZcVUNMAC-Uc`) y hay que sustituirlo.
+  - La ficha de Play está en `distribution/listing/`. El tráiler ya existe y está aprobado
+    (Joan, 2026-12-18).
 
 ## Ronda 14 · v1.4.0 (publicada el 2026-10-21)
 Plan: `~/.claude/plans/pasted-content-id-acab-vamos-a-nifty-nygaard.md`. Decisiones: `docs/decisiones.md` § Ronda 14,
-ADR-0013 y ADR-0014. Gate completo en verde (545 tests en app). Commits locales **sin push**.
+ADR-0013 y ADR-0014. Gate completo en verde (545 tests en app).
 - Hecho:
   - bunyols de les Verges;
   - cocina configurable en toda la app (`{N}`, R27) y «Tu cocina»;
@@ -143,12 +146,10 @@ ADR-0013 y ADR-0014. Gate completo en verde (545 tests en app). Commits locales 
   - Buzón y «¿Qué me da tiempo?»;
   - actualización obligatoria de Play (prioridad 5; sin bucle si se cancela);
   - tests Compose aislados (`LimpiezaCompose`).
-- Con el OK de Joan: `gh variable set PLAY_ESTADO --body completed`, push a main y vigilar el CI (release v1.4.0 en GitHub y Play).
 - Revisión de arquitectura: aplicados en la ronda 15 todos los nombrados salvo `CuerpoCrono` compartido.
 
 ## Ronda 15 · v1.5.0 (2026-10-24, publicada dentro de la v1.6.4 el 2026-10-24)
-Plan: `~/.claude/plans/buenos-d-as-vamos-a-modular-quasar.md`. 15 commits locales sobre `4cf059c`; **sin push hasta que
-Joan lo diga**. Último commit: `278cb49 feat(crono): «La última vez» en la portada del cronómetro`.
+Plan: `~/.claude/plans/buenos-d-as-vamos-a-modular-quasar.md`. Último commit: `278cb49 feat(crono): «La última vez» en la portada del cronómetro`.
 - Hecho:
   - Receta `costillar-bbq-con-boniato` (172 min, 1 fuego, horno 150 → 200 °C; OK de Joan: tiene aluminio, 1 g de
     pimentón, boniato en gajos de 3 cm) y «costillar de cerdo» en la despensa. `SeederTest` cuenta 18 recetas.
@@ -174,23 +175,8 @@ Joan lo diga**. Último commit: `278cb49 feat(crono): «La última vez» en la p
 | Keystore release | `~/.souschef/` (`node scripts/android-release.mjs`) |
 
 ## Pendiente del usuario
-- Subir `build/promo/sous-chef-promo-1920x1080.mp4` a YouTube como oculto y cambiar la URL del vídeo en Play
-  Console (`https://www.youtube.com/watch?v=<id>`).
-- Google Play: los pasos manuales de `docs/play.md`:
-  - cuenta y ficha;
-  - primera subida del AAB adjunto a la release v1.0.0;
-  - declaración de permisos y seguridad de datos;
-  - cuenta de servicio, secreto `PLAY_SERVICE_ACCOUNT_JSON` y variable `PLAY_ESTADO`.
-- **Pasar a la v1.3.0 (paquete nuevo):** guardar la copia del historial en la app vieja, instalar la nueva, cargar la
-  copia y desinstalar la vieja. En Obtainium, quitar la app y añadirla de nuevo.
-- Guardar una copia del historial de vez en cuando (Ajustes → Historial → «Guardar copia»).
-- Revisar la receta `pollo-almendras` antes de cocinarla, sobre todo las cantidades de la salsa y el tostado de las
-  almendras al 5.
-- Spike de voz (ADR-0008, `VERIFICAR`):
-  - reconocimiento en español sin red;
-  - latencia;
-  - si el bucle de escucha pita;
-  - convivencia con el TTS.
+Nada. Joan confirmó el 2026-12-18 que todo está probado y al día (lo que figuraba como «Sin probar en el móvil»,
+`pollo-almendras` y `katsu-curry-pollo`); el tráiler ya existe y está aprobado.
 
 ## Problemas conocidos / TODO
 - Para la 1.9 (auditoría final, `docs/analisis/auditoria-final-ronda19.md` §6): el carril que te necesita no crece
@@ -199,29 +185,36 @@ Joan lo diga**. Último commit: `278cb49 feat(crono): «La última vez» en la p
   desfasado (L8); retirar CLÁSICA; la «i» de la tarjeta compacta mide 48×28 dp.
 - Recetas, sin aplicar por tocar tiempos o enlaces: `pollo-almendras:agua` (dep con 7 min de hueco),
   `quesadillas-pollo-pimiento:calentar-aceite`, `tacos-de-fiesta:carne-2` y la cebollita de la ensalada de ñoquis.
-- Sin probar en el móvil (ronda 19): voz («Chef, info»), avisos con la pantalla apagada, Doze, muerte del proceso y
-  una cocinada real de huevos rotos (seguimiento de ADR-0018).
 - La ficha calcula «cocinando» al abrirse y cuando cambia el estado guardado: si la cocinada caduca con la ficha
   abierta horas sin tocar nada, la banda sigue hasta salir y volver (riesgo bajo, revisión de la ronda 9).
-- Sin probar en el móvil: el chip de Live Update de la fija y la pantalla completa de la alarma agrupada.
 - La alarma agrupada no se reconstruye tras la muerte del proceso (aceptado, ver decisiones.md).
-- Sin probar en el móvil: el diálogo al salir (ronda 7), la tarjeta compacta (ronda 8, solo emulador) y los
-  cuadraditos y las listas de la v1.3 (solo emulador).
 - Worktrees en Windows: si `git worktree remove` falla con «Filename too long», se borra con
   `cmd //c rmdir /s /q "\\?\<ruta>"` y después `git worktree prune`.
 
 ## Próxima acción exacta
-2026-11-23 · Receta 34 `katsu-curry-pollo` (pechuga en panko, curry japonés casero liso y suave, arroz redondo y
-encurtido rápido), definida con Joan y revisada por `chef-reviewer`; panko añadido a la despensa. Publicada como
-parche 1.8 por el workflow. Pendiente: que Joan la cocine y diga qué ajustar (sobre todo el napado de la salsa y la
-fritura de 3:30 por cara).
+2026-12-18 · **Última release publicada: v1.8.3** (2026-11-23, tags v1.8.0 → v1.8.3; no hay tags v1.8.1 ni v1.8.2). Desde la
+v1.8.0 (2026-11-15) lo único nuevo es la receta 34 `katsu-curry-pollo` (pechuga en panko, curry japonés casero liso y
+suave, arroz redondo y encurtido rápido; revisada por `chef-reviewer`, panko añadido a la despensa) y su nota en este
+archivo; salió como parche por el workflow. Joan ya lo ha cocinado y da la receta por buena (2026-12-18).
+
+**Novedades del parche 1.8.4** (hechas en el árbol, sin publicar; sale con el siguiente parche por el workflow):
+- `katsu-curry-pollo` pasa a `tags.base` «fritura», es decir, a la familia Carnes de la lista (decisión de Joan).
+- El historial legado se elimina del repo (`data/legado/`) y del APK: la app arranca sin historial y `Seeder` ya no
+  siembra historial ni preferencias (`SeederTest` actualizado). Sigue en el historial de git (decisiones.md § Parche 1.8.4).
+- `block-secret-commands.sh` sin procesos externos (antes ~35 `grep`/`sed`: 9 s por comando en este Windows; ahora ~0,5 s);
+  `scripts/test-hooks.sh` en verde (100 casos).
+- Preflight (2026-12-18, antes de commitear): gate + `:receta:test` + `:app:minifyReleaseWithR8` + 4 scripts en verde; APK
+  de release sin assets de historial ni preferencias (34 recetas, 25 técnicas); emulador con instalación limpia: historial
+  vacío y katsu en Carnes. El nombre de versión sale de git: es `1.8.<commits desde version.properties>`, no `1.8.4`.
+
+Siguiente trabajo: por decidir con Joan. Candidato ya apuntado: lo de «Para la 1.9» en Problemas conocidos.
 
 Ronda 19 completada: los 9 lotes (`docs/analisis/legibilidad-crono-y-textos.md` §8), ADR-0017 y ADR-0018, las 33
 recetas con los dos textos y la auditoría final con Fable (`docs/analisis/auditoria-final-ronda19.md`, capturas
 `docs/capturas/auditoria-final-*.png`). Arreglados antes de publicar: B1 (voz con SEÑAL vacía), B2, H1 (el plan se
 adelanta aunque el carril tuviera hueco, anexo de ADR-0018), H2, R-H1 a R-H10 (emperador a 60 °C en el centro),
-M1-M4, M6-M10, M12-M14 y L4. **v1.8.0 publicada** el 2026-11-15 por el workflow (GitHub con APK, AAB y checksums; pista
-interna y prueba cerrada de Play). Siguiente: lo de «Para la 1.9» en Problemas conocidos y probar en el móvil.
+M1-M4, M6-M10, M12-M14 y L4. v1.8.0 publicada el 2026-11-15 por el workflow (GitHub con APK, AAB y checksums; pista
+interna y prueba cerrada de Play).
 
 v1.7.18 publicada: GitHub, pista interna y promoción automática a la prueba cerrada (Alpha, versionCode 282). El
 primer intento (v1.7.17) falló en R8 por `review-ktx` (`-dontwarn` de `NoNullnessRewrite` en `proguard-rules.pro`);
