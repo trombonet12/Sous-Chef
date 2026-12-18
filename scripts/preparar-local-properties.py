@@ -1,6 +1,7 @@
 """Genera local.properties de Sous Chef sin imprimir valores.
 
-- sdk.dir: %LOCALAPPDATA%/Android/Sdk (o ANDROID_HOME).
+- sdk.dir: en Windows %LOCALAPPDATA%/Android/Sdk (o ANDROID_HOME) con barras escapadas;
+  en POSIX ANDROID_HOME (o /home/orca/android-sdk) tal cual.
 - Quita claves antiguas de backend que pudieran quedar (ADR-0007: app solo local).
 Uso: python -I scripts/preparar-local-properties.py
 """
@@ -24,9 +25,13 @@ def leer(path: pathlib.Path) -> dict:
 
 def main() -> None:
     actual = leer(DESTINO)
-    sdk = os.environ.get("ANDROID_HOME") or str(pathlib.Path(os.environ["LOCALAPPDATA"]) / "Android" / "Sdk")
-    # Formato de Android Studio (lint PropertyEscape): C\:\\Users\\...
-    actual["sdk.dir"] = sdk.replace("/", "\\").replace("\\", "\\\\").replace(":", "\\:")
+    if os.name == "nt":
+        sdk = os.environ.get("ANDROID_HOME") or str(pathlib.Path(os.environ["LOCALAPPDATA"]) / "Android" / "Sdk")
+        # Formato de Android Studio (lint PropertyEscape): C\:\\Users\\...
+        actual["sdk.dir"] = sdk.replace("/", "\\").replace("\\", "\\\\").replace(":", "\\:")
+    else:
+        # POSIX: ruta tal cual, sin escapes.
+        actual["sdk.dir"] = os.environ.get("ANDROID_HOME") or "/home/orca/android-sdk"
     actual = {k: v for k, v in actual.items() if not k.startswith("supa" + "base.")}
     lineas = ["# Generado por scripts/preparar-local-properties.py. No se versiona (secretos)."]
     lineas += [f"{k}={v}" for k, v in actual.items()]
